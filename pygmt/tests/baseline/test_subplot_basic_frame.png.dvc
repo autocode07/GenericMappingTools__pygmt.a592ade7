@@ -1,0 +1,5 @@
+outs:
+- md5: 192b6e13adb19e698ea584295ddcfec1
+  size: 7724
+  path: test_subplot_basic_frame.png
+  hash: md5

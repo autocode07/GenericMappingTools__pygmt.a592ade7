@@ -1,0 +1,5 @@
+outs:
+- md5: 583947facaa873122f0bf18137809cd4
+  size: 12695
+  path: test_plot_datetime.png
+  hash: md5
