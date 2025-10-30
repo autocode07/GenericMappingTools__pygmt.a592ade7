@@ -216,7 +216,7 @@ class Session:
 
         Calls :meth:`pygmt.clib.Session.create`.
         """
-        self.create("pygmt-session")
+        self.create("PyGMT")
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
