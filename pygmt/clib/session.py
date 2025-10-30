@@ -2295,19 +2295,20 @@ class Session:
         ...     region = lib.extract_region()
         >>> print(", ".join([f"{x:.2f}" for x in region]))
         -165.00, -150.00, 15.00, 25.00
-        """  # noqa: RUF002
+        """
         c_extract_region = self.get_libgmt_func(
-            "GMT_Extract_Region",
-            argtypes=[ctp.c_void_p, ctp.c_char_p, ctp.POINTER(ctp.c_double)],
+            "GMT_Get_Current_Figures_Region",
+            argtypes=[ctp.c_void_p, ctp.POINTER(ctp.c_double)],
             restype=ctp.c_int,
         )
 
-        region = np.empty(4, dtype=np.float64)
+        wesn = np.empty(4, dtype=np.float64)
         status = c_extract_region(
             self.session_pointer,
-            None,  # File pointer to a PostScript file. Must be None in modern mode.
-            region.ctypes.data_as(ctp.POINTER(ctp.c_double)),
+            wesn.ctypes.data_as(ctp.POINTER(ctp.c_double))
         )
+
         if status != 0:
-            raise GMTCLibError("Failed to extract region from current figure.")
-        return region
+            raise GMTCLibError("Failed to extract region from the current figure.")
+
+        return wesn
