@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 
-class _GMT_DATASET(ctp.Structure):  # noqa: N801
+class _GMT_DATASET():  # noqa: N801
     """
     GMT dataset structure for holding multiple tables (files).
 
